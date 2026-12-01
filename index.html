@@ -211,6 +211,17 @@ body:not(.locked) .quick-nav{opacity:1;pointer-events:auto}
 .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-family:'Cinzel',serif;font-size:9px;letter-spacing:.28em;color:var(--muted);animation:breathe 2.4s ease-in-out infinite;z-index:4}
 .scroll-hint:after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);margin:10px auto 0}
 @media(max-width:640px){.quick-nav{right:10px}.scroll-hint{bottom:14px}.hero{padding-top:24px}}
+
+/* ===== final invitation polish ===== */
+.invite-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:42;display:flex;align-items:center;gap:8px;padding:7px;border:1px solid rgba(245,198,107,.5);border-radius:999px;background:rgba(7,11,31,.78);box-shadow:0 10px 35px rgba(0,0,0,.35);backdrop-filter:blur(18px);opacity:0;pointer-events:none;transition:opacity .6s,transform .6s}
+body:not(.locked) .invite-bar{opacity:1;pointer-events:auto}
+.invite-bar a,.invite-bar button{min-height:40px;border:0;border-radius:999px;padding:0 16px;background:transparent;color:var(--gold2);font:600 11px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.invite-bar .primary{background:linear-gradient(135deg,#FFE3A1,#F5C66B);color:#2A1240;box-shadow:0 0 18px rgba(255,190,100,.3)}
+.invite-toast{position:fixed;left:50%;bottom:82px;transform:translate(-50%,12px);z-index:43;padding:10px 16px;border-radius:999px;background:var(--gold2);color:#2A1240;font:600 12px 'Cinzel',serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.invite-toast.show{opacity:1;transform:translate(-50%,0)}
+.hero-kicker{display:inline-flex;align-items:center;gap:9px;margin:8px 0 4px;padding:7px 12px;border:1px solid rgba(245,198,107,.38);border-radius:999px;background:rgba(20,26,68,.45);font:600 10px 'Cinzel',serif;letter-spacing:.16em;color:var(--gold2)}
+.hero-kicker:before,.hero-kicker:after{content:'✦';color:var(--flame);font-size:9px}
+@media(max-width:480px){.invite-bar{bottom:10px;max-width:calc(100vw - 20px);width:max-content}.invite-bar a,.invite-bar button{padding:0 11px;font-size:9px}.invite-bar a:first-child{display:none}}
 </style>
 </head>
 <body class="locked">
@@ -555,6 +566,10 @@ if('IntersectionObserver' in window && navTargets.length){
   const navIO=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){const i=navTargets.indexOf(entry.target);navDots.forEach((d,j)=>d.classList.toggle('active',j===i));}}),{threshold:.35});
   navTargets.forEach(t=>navIO.observe(t));
 }
+
+/* invitation share */
+const shareBtn=document.getElementById('shareInvite'), shareToast=document.getElementById('inviteToast');
+if(shareBtn){shareBtn.addEventListener('click',async()=>{const data={title:'आनन्द संग समृद्धि – तारों की बारात',text:'हमारे परिणयोत्सव में पधारिए ✦',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);shareToast.classList.add('show');setTimeout(()=>shareToast.classList.remove('show'),2200)}}catch(e){}});}
 </script>
 </body>
 </html>
